@@ -6,3 +6,4 @@
 .env
 __pycache__/
 !model1_logistic_regression_tuned.joblib
+!knn_index.joblib
