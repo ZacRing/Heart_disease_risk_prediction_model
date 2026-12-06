@@ -8,7 +8,7 @@ PROJECT_ROOT = Path(__file__).resolve().parents[2]
 load_dotenv(PROJECT_ROOT / ".env")
 
 # which gemini model to use change it here if google updates the name
-GEMINI_MODEL = "gemini/gemini-3.5-flash"
+GEMINI_MODEL = "gemini/gemini-3.5-flash-lite"
 
 
 # takes the patients answers and their result and gives back the ai explanation as text

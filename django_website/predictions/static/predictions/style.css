@@ -1,0 +1,251 @@
+/* y2k futurism theme for the heart disease website
+   soft background images with hazy see through glass cards */
+
+
+/* colours used everywhere so theyre easy to change in one place */
+:root {
+    --text: #16324f;
+    --heading: #0b3d6b;
+    --muted: #4e6a86;
+    --accent: #2f8fd8;
+    --accent-dark: #1d6fb8;
+    --glass: rgba(255, 255, 255, 0.35);
+    --glass-border: rgba(255, 255, 255, 0.7);
+    --line: rgba(11, 61, 107, 0.15);
+}
+
+
+/* ---------- page ---------- */
+
+/* flex column keeps the footer at the bottom of the screen */
+body {
+    font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.page-content {
+    flex: 1;
+}
+
+/* form page gets the silver waves */
+body.page-input {
+    background: #dde3e9 url("images/background-input.jpg") center / cover no-repeat fixed;
+}
+
+/* results page gets the blue streaks */
+body.page-results {
+    background: #e8f3fb url("images/background-results.jpg") center / cover no-repeat fixed;
+}
+
+
+/* ---------- text ---------- */
+
+/* .h4 and .display-5 are included so bootstrap doesnt make them thin and grey */
+h1,
+h2,
+h3,
+.h4,
+.display-5 {
+    color: var(--heading);
+    font-weight: 700;
+}
+
+h1 {
+    letter-spacing: -0.5px;
+}
+
+.page-subtitle {
+    color: var(--muted);
+    font-size: 1.1rem;
+}
+
+
+/* ---------- hazy glass cards ---------- */
+
+/* see through white with a blur so the background shows through softly */
+.glass {
+    background: var(--glass);
+    backdrop-filter: blur(18px) saturate(150%);
+    -webkit-backdrop-filter: blur(18px) saturate(150%);
+    border: 1px solid var(--glass-border);
+    border-radius: 24px;
+    box-shadow: 0 8px 32px rgba(11, 61, 107, 0.12),
+                inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* make bootstrap tables see through inside the glass */
+.glass .table {
+    --bs-table-bg: transparent;
+    --bs-table-hover-bg: rgba(255, 255, 255, 0.35);
+}
+
+/* stop things like 175 cm splitting onto two lines */
+.glass .table th,
+.glass .table td {
+    white-space: nowrap;
+}
+
+/* disclaimer box */
+.alert-info {
+    --bs-alert-bg: rgba(255, 255, 255, 0.45);
+    --bs-alert-border-color: rgba(47, 143, 216, 0.3);
+    --bs-alert-color: var(--heading);
+    border-radius: 16px;
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+}
+
+
+/* ---------- form layout ---------- */
+
+/* small headings that split the form into sections */
+.section-title {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--accent-dark);
+    margin: 1.75rem 0 0.75rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--line);
+}
+
+.section-title:first-of-type {
+    margin-top: 0;
+}
+
+.field label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.35rem;
+}
+
+/* small grey tip under some questions */
+.field .hint {
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin-top: 0.25rem;
+}
+
+/* the boxes you type in and the dropdowns */
+.field input[type="number"],
+.field input[type="text"],
+.field select {
+    width: 100%;
+    padding: 0.6rem 0.85rem;
+    border-radius: 12px;
+    border: 1px solid rgba(11, 61, 107, 0.18);
+    background: rgba(255, 255, 255, 0.75);
+    color: var(--text);
+    transition: border-color 0.15s, box-shadow 0.15s;
+}
+
+/* glow when you click into a box */
+.field input:focus,
+.field select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px rgba(47, 143, 216, 0.2);
+}
+
+/* the yes or no and male or female choices as pill buttons */
+.field-radio > div {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.field-radio > div label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    margin: 0;
+    padding: 0.45rem 1rem;
+    font-weight: 500;
+    border-radius: 999px;
+    border: 1px solid rgba(11, 61, 107, 0.18);
+    background: rgba(255, 255, 255, 0.6);
+    cursor: pointer;
+}
+
+/* highlight the choice that is picked */
+.field-radio > div label:has(input:checked) {
+    border-color: var(--accent);
+    background: rgba(47, 143, 216, 0.15);
+}
+
+.field-radio input[type="radio"] {
+    accent-color: var(--accent);
+    margin: 0;
+}
+
+/* error messages like age too high */
+.errorlist {
+    list-style: none;
+    padding: 0;
+    margin: 0.35rem 0 0;
+    color: #c0392b;
+    font-size: 0.85rem;
+}
+
+
+/* ---------- buttons ---------- */
+
+/* glossy aqua pill button the hard line in the middle gives the shiny y2k look */
+.btn-glossy,
+.btn-glossy:hover,
+.btn-glossy:focus {
+    color: #ffffff;
+    border: 1px solid rgba(255, 255, 255, 0.8);
+    border-radius: 999px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    background: linear-gradient(180deg, #7cc4f5 0%, #2f8fd8 48%, #1d6fb8 52%, #3a9be0 100%);
+    box-shadow: 0 6px 20px rgba(47, 143, 216, 0.35),
+                inset 0 1px 0 rgba(255, 255, 255, 0.7);
+    transition: transform 0.15s, box-shadow 0.15s;
+}
+
+.btn-glossy:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 28px rgba(47, 143, 216, 0.5),
+                inset 0 1px 0 rgba(255, 255, 255, 0.7);
+}
+
+
+/* ---------- results page ---------- */
+
+.risk-number {
+    color: var(--accent-dark);
+}
+
+.badge {
+    border-radius: 999px;
+}
+
+.spinner-border {
+    color: var(--accent);
+}
+
+#ai-text ul {
+    padding-left: 1.2rem;
+    margin: 0;
+}
+
+#ai-text li {
+    margin-bottom: 0.4rem;
+}
+
+
+/* ---------- footer ---------- */
+
+.site-footer {
+    background: rgba(11, 61, 107, 0.85);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    color: #ffffff;
+}
