@@ -1,8 +1,6 @@
 /* y2k futurism theme for the heart disease website
    soft background images with hazy see through glass cards */
 
-/* inter is a clean standard font that is easy to read */
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 
 /* colours used everywhere so theyre easy to change in one place */
 :root {
